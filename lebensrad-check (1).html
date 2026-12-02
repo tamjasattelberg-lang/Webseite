@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kostenloser Lebensrad-Check für Frauen 50+ | Mein Veränderungsweg</title>
+<meta name="description" content="Wo stehst du gerade in deinem Leben? Der kostenlose Lebensrad-Check zeigt dir in wenigen Minuten acht Lebensbereiche auf einen Blick – für Frauen über 50.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --braun: #3D2519;
+    --gold: #B8935A;
+    --creme: #F5EFE0;
+    --creme-hell: #FBF8F1;
+    --text: #3D2519;
+    --text-weich: #6B5547;
+    --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --sans: 'Jost', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--creme-hell);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; }
+  h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); }
+  h2 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); margin-bottom: 18px; }
+  h3 { font-size: 1.5rem; margin-bottom: 8px; }
+  p + p { margin-top: 14px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: .02em;
+    text-decoration: none;
+    padding: 16px 34px;
+    max-width: 100%;
+    text-align: center;
+    border-radius: 999px;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover, .btn:focus-visible { background: #a58247; transform: translateY(-1px); }
+  .btn:focus-visible { outline: 3px solid var(--creme); outline-offset: 3px; }
+  .btn-outline {
+    background: transparent;
+    color: var(--braun);
+    border: 1.5px solid var(--gold);
+  }
+  .btn-outline:hover, .btn-outline:focus-visible { background: var(--gold); color: #fff; }
+
+  /* Hero */
+  .hero { background: var(--braun); color: var(--creme); padding: 72px 0 80px; }
+  .hero .wrap { display: grid; gap: 40px; align-items: center; }
+  .eyebrow {
+    font-size: .8rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+  .hero p.lead { font-size: 1.15rem; margin: 22px 0 32px; max-width: 34em; color: #E9DFC9; }
+  .hero .hinweis { font-size: .88rem; color: #CBBFA5; margin-top: 16px; max-width: 34em; }
+  .hero .hinweis a { color: var(--gold); }
+  .rad { width: min(260px, 70vw); margin: 0 auto; }
+  @media (min-width: 760px) {
+    .hero .wrap { grid-template-columns: 1.3fr 1fr; }
+  }
+
+  section { padding: 68px 0; }
+  section.creme { background: var(--creme); }
+
+  /* Schritte */
+  .schritte { list-style: none; margin-top: 30px; display: grid; gap: 22px; counter-reset: s; }
+  .schritte li {
+    counter-increment: s;
+    position: relative;
+    padding-left: 64px;
+  }
+  .schritte li::before {
+    content: counter(s);
+    position: absolute; left: 0; top: -2px;
+    width: 44px; height: 44px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .schritte strong { font-weight: 500; }
+
+  /* Bereiche */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .chips span {
+    background: var(--creme-hell);
+    border: 1px solid #DDCFB3;
+    border-radius: 999px;
+    padding: 7px 18px;
+    font-size: .98rem;
+  }
+  .klein { font-size: .92rem; color: var(--text-weich); }
+
+  /* Kurs-Karte */
+  .karte {
+    background: #fff;
+    border: 1px solid #E6D9BE;
+    border-radius: 18px;
+    padding: 36px 30px;
+    margin-top: 28px;
+    box-shadow: 0 8px 28px rgba(61, 37, 25, .06);
+  }
+  .karte .preis { font-family: var(--serif); font-size: 2rem; color: var(--gold); margin: 14px 0 20px; }
+  .karte ul { list-style: none; margin: 16px 0 26px; }
+  .karte li { padding-left: 26px; position: relative; margin-bottom: 8px; }
+  .karte li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); }
+
+  /* Abschluss */
+  .abschluss { text-align: center; background: var(--braun); color: var(--creme); }
+  .abschluss h2 { margin-bottom: 14px; }
+  .abschluss p { max-width: 32em; margin: 0 auto 28px; color: #E9DFC9; }
+
+  .disclaimer { font-size: .88rem; color: var(--text-weich); padding: 34px 0; border-top: 1px solid #E6D9BE; }
+  footer { background: #2c1a11; color: #CBBFA5; font-size: .9rem; padding: 28px 0; text-align: center; }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+  footer a { color: var(--creme); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Kostenlos · für Frauen 50+</p>
+      <h1>Wo stehst du gerade in deinem Leben?</h1>
+      <p class="lead">Der Lebensrad-Check zeigt dir in wenigen Minuten, welche acht Bereiche dich gerade tragen – und welcher ein bisschen Aufmerksamkeit verdient.</p>
+      <a class="btn" href="https://veraenderungsweg.de/lebensrad">Kostenlosen Lebensrad-Check starten</a>
+      <p class="hinweis">Du trägst deine E-Mail-Adresse ein und bestätigst sie per Mail. Danach öffnet sich der Check. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+    </div>
+    <svg class="rad" viewBox="0 0 260 260" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="#B8935A" stroke-opacity=".45" stroke-width="1">
+        <circle cx="130" cy="130" r="30"/>
+        <circle cx="130" cy="130" r="60"/>
+        <circle cx="130" cy="130" r="90"/>
+        <circle cx="130" cy="130" r="120"/>
+        <line x1="130" y1="130" x2="130" y2="10"/>
+        <line x1="130" y1="130" x2="214.9" y2="45.1"/>
+        <line x1="130" y1="130" x2="250" y2="130"/>
+        <line x1="130" y1="130" x2="214.9" y2="214.9"/>
+        <line x1="130" y1="130" x2="130" y2="250"/>
+        <line x1="130" y1="130" x2="45.1" y2="214.9"/>
+        <line x1="130" y1="130" x2="10" y2="130"/>
+        <line x1="130" y1="130" x2="45.1" y2="45.1"/>
+      </g>
+      <polygon points="130,40 172.4,87.6 230,130 179.5,179.5 130,240 94.6,165.4 45,130 62.8,62.8"
+               fill="#B8935A" fill-opacity=".28" stroke="#B8935A" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Du funktionierst. Aber fühlst du dich auch?</h2>
+    <p>Du kümmerst dich, organisierst, hältst alles zusammen. Und irgendwo zwischen all dem ist die Frage leiser geworden, was eigentlich du gerade brauchst.</p>
+    <p>Der Lebensrad-Check ist eine kleine Pause nur für dich. Kein Test, keine Bewertung von außen. Du schaust ehrlich hin, Bereich für Bereich, und siehst auf einen Blick, wo es dir gut geht und wo du dir mehr wünschst.</p>
+  </div>
+</section>
+
+<section class="creme">
+  <div class="wrap">
+    <h2>So funktioniert es</h2>
+    <ol class="schritte">
+      <li><strong>Anmelden und bestätigen.</strong> Du gibst deine E-Mail-Adresse ein und bestätigst sie mit einem Klick in der Mail, die du bekommst.</li>
+      <li><strong>Acht Bereiche einschätzen.</strong> Du bewertest in deinem Tempo, wie zufrieden du in jedem Bereich gerade bist.</li>
+      <li><strong>Dein Lebensrad ansehen.</strong> Du siehst dein persönliches Bild und bekommst eine Anregung, welcher meiner Kurse zu deinem niedrigsten Bereich passen könnte. Die Empfehlung ist nur für dich gedacht, ohne Verpflichtung.</li>
+    </ol>
+    <p style="margin-top:28px;">In den Wochen danach bekommst du fünf kleine Impulse per E-Mail: Fragen und Gedanken, die dich einladen, genauer hinzuschauen. Du kannst dich jederzeit wieder abmelden.</p>
+    <div class="chips" aria-label="Die acht Lebensbereiche">
+      <span>Beziehungen</span><span>Arbeit</span><span>Finanzen</span><span>Körper</span>
+      <span>Entwicklung</span><span>Alltag</span><span>Lebensfreude</span><span>Inneres Erleben</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Und wenn du danach weitergehen möchtest</h2>
+    <p>Manchmal zeigt das Lebensrad, dass du dir zuerst einmal wieder näherkommen möchtest. Dafür gibt es meinen ersten Kurs.</p>
+    <div class="karte">
+      <h3>Mehr bei mir</h3>
+      <p>4 Wochen, um wieder zu spüren, was in dir wirklich los ist.</p>
+      <ul>
+        <li>4 Module zum Ankommen bei dir selbst, in deinem Tempo</li>
+        <li>Reflexionsfragen zu jedem Modul</li>
+        <li>Ein geführter Körperscan als Audio</li>
+        <li>Sofortiger Zugang, du bestimmst das Lerntempo</li>
+      </ul>
+      <p class="preis">47 € · einmalig</p>
+      <a class="btn btn-outline" href="https://veraenderungsweg.de/mehr-bei-mir.html">Mehr über „Mehr bei mir“</a>
+    </div>
+    <p class="klein" style="margin-top:20px;">Der Kurs ist ein Selbstlernangebot ohne persönliche Begleitung. Bei technischen Fragen erreichst du mich unter info@veraenderungsweg.de.</p>
+  </div>
+</section>
+
+<section class="creme">
+  <div class="wrap">
+    <h2>Hallo, ich bin Tanja</h2>
+    <p>Ich bin systemische Coachin und begleite Frauen über 50, die aufgehört haben zu funktionieren und anfangen wollen, sich wieder zu fühlen. In meinen Angeboten geht es um Selbstvertrauen, innere Überzeugungen, Selbstreflexion und kleine Schritte der Veränderung.</p>
+    <p>Der Lebensrad-Check ist mein Geschenk zum Kennenlernen. Du kannst ihn ohne Vorwissen und ohne Erwartungen machen.</p>
+  </div>
+</section>
+
+<section class="abschluss">
+  <div class="wrap">
+    <h2>Nimm dir die paar Minuten für dich</h2>
+    <p>Dein Lebensrad wartet. Kostenlos, in deinem Tempo, nur für dich.</p>
+    <a class="btn" href="https://veraenderungsweg.de/lebensrad">Kostenlosen Lebensrad-Check starten</a>
+  </div>
+</section>
+
+<div class="wrap disclaimer">
+  <p>Der Lebensrad-Check und meine Kurse sind Coaching- und Selbstreflexionsangebote. Sie ersetzen keine Psychotherapie, keine psychologische Beratung und keine medizinische Behandlung. Bei seelischen oder körperlichen Beschwerden wende dich bitte an eine Ärztin, einen Arzt oder eine Therapeutin.</p>
+</div>
+
+<footer>
+  <nav aria-label="Rechtliches">
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <a href="agb.html">AGB</a>
+    <a href="widerruf.html">Widerruf</a>
+  </nav>
+  <p style="margin-top:12px;">© Mein Veränderungsweg · veraenderungsweg.de</p>
+</footer>
+
+</body>
+</html>
